@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine tests</title>
+<style>
+  body { font: 16px/1.5 -apple-system, system-ui, sans-serif; margin: 24px; }
+  .ok { color: #1f7a3d; } .bad { color: #b3261e; }
+</style>
+</head>
+<body>
+<h1>Engine tests</h1>
+<ul id="out"></ul>
+<script type="module">
+  import { runTests } from './engine-tests.js';
+  import { runStoreTests } from './store-tests.js';
+  const out = document.getElementById('out');
+  for (const r of [...runTests(), ...await runStoreTests()]) {
+    const li = document.createElement('li');
+    li.className = r.ok ? 'ok' : 'bad';
+    li.textContent = (r.ok ? 'Pass: ' : 'Fail: ') + r.name + (r.msg ? ' (' + r.msg + ')' : '');
+    out.append(li);
+  }
+</script>
+</body>
+</html>
